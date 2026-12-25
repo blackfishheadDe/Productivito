@@ -1,0 +1,33 @@
+{
+  "first_use": "2026-12-24",
+  "next_id": 3,
+  "tasks": [
+    {
+      "id": 1,
+      "name": "drink water",
+      "done": {
+        "2026-12-24": true,
+        "2026-12-25": true
+      }
+    },
+    {
+      "id": 3,
+      "name": "go outside",
+      "done": {
+        "2026-12-25": true
+      }
+    }
+  ],
+  "goals": [
+    {
+      "id": 2,
+      "name": "game dev research",
+      "seconds": {
+        "2026-12-24": 10,
+        "2026-12-25": 240
+      }
+    }
+  ],
+  "dark_mode": false,
+  "palette": "Starry"
+}
