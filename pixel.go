@@ -11,15 +11,12 @@ import (
 )
 
 // Jersey 15, SIL Open Font License (see font/OFL.txt).
-var (
-	//go:embed font/Regular.ttf
-	regularTTF []byte
-	//go:embed font/Bold.ttf
-	boldTTF []byte
+// One weight only: headings stand out by size, and digits stay clear.
+//
+//go:embed font/Jersey15.ttf
+var fontTTF []byte
 
-	regularFont = fyne.NewStaticResource("Regular.ttf", regularTTF)
-	boldFont    = fyne.NewStaticResource("Bold.ttf", boldTTF)
-)
+var pixelFont = fyne.NewStaticResource("Jersey15.ttf", fontTTF)
 
 var ramp = map[rune]uint32{
 	'o': 0x4A3350, 'c': 0xF3DFC0, 'C': 0xFFF8E7, 'w': 0x2B1E2F, 'f': 0xF2802E,
@@ -133,5 +130,7 @@ func panel(fill color.NRGBA, stitched bool) fyne.CanvasObject {
 func frame() fyne.CanvasObject { return panel(soft, true) }
 
 func heading(title, sub string) fyne.CanvasObject {
-	return container.NewPadded(container.NewVBox(text(title, 26, true, ink), text(sub, 14, false, muted)))
+	t, s := text(title, 26, true, ink), text(sub, 14, false, muted)
+	t.Alignment, s.Alignment = fyne.TextAlignCenter, fyne.TextAlignCenter
+	return container.NewPadded(container.NewVBox(t, s))
 }

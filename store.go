@@ -30,6 +30,7 @@ type Data struct {
 	Goals    []*Goal `json:"goals"`
 	Dark     bool    `json:"dark_mode"`
 	Theme    string  `json:"palette"`
+	Toured   bool    `json:"toured"`
 }
 
 func today() string { return time.Now().Format(dayFmt) }
@@ -58,16 +59,7 @@ func load(path string) (*Data, error) {
 	if err := json.Unmarshal(b, d); err != nil {
 		return nil, err
 	}
-	for _, t := range d.Tasks {
-		if t.Done == nil {
-			t.Done = map[string]bool{}
-		}
-	}
-	for _, g := range d.Goals {
-		if g.Seconds == nil {
-			g.Seconds = map[string]int64{}
-		}
-	}
+	repair(d)
 	return d, nil
 }
 
@@ -113,4 +105,18 @@ func progress(t *Task, firstUse string, year int) (done, total int) {
 		}
 	}
 	return
+}
+
+// repair fills in maps that a hand-edited or older file may lack.
+func repair(d *Data) {
+	for _, t := range d.Tasks {
+		if t.Done == nil {
+			t.Done = map[string]bool{}
+		}
+	}
+	for _, g := range d.Goals {
+		if g.Seconds == nil {
+			g.Seconds = map[string]int64{}
+		}
+	}
 }

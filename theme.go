@@ -95,11 +95,8 @@ func (l look) Color(n fyne.ThemeColorName, _ fyne.ThemeVariant) color.Color {
 	return l.Theme.Color(n, theme.VariantLight)
 }
 
-func (l look) Font(s fyne.TextStyle) fyne.Resource {
-	if s.Bold {
-		return boldFont
-	}
-	return regularFont
+func (l look) Font(fyne.TextStyle) fyne.Resource {
+	return pixelFont
 }
 
 func (l look) Size(n fyne.ThemeSizeName) float32 {

@@ -33,14 +33,6 @@ type hoverButton struct {
 func (b *hoverButton) MouseIn(*desktop.MouseEvent) { b.glow.Show() }
 func (b *hoverButton) MouseOut()                   { b.glow.Hide() }
 
-// pbtn is a transparent button on a pixel panel.
-func pbtn(label string, fill color.NRGBA, tap func()) fyne.CanvasObject {
-	b := &hoverButton{glow: panel(mix(fill, accent, 0.3), false)}
-	b.Text, b.OnTapped, b.Importance = label, tap, widget.LowImportance
-	b.ExtendBaseWidget(b)
-	b.glow.Hide()
-	return container.NewStack(panel(fill, false), b.glow, b)
-}
 
 func chosen() color.NRGBA { return mix(soft, accent, 0.45) }
 
@@ -86,38 +78,6 @@ func (u *ui) dropdown(options []string, current string, pick func(string)) fyne.
 	return anchor
 }
 
-func (u *ui) showSettings() {
-	var p *widget.PopUp
-	apply := func(dark bool, name string) {
-		p.Hide()
-		u.data.Dark, u.data.Theme = dark, name
-		u.edit.Objects, u.tasks.Objects, u.overview.Objects = nil, nil, nil
-		u.live, u.liveJar = nil, nil
-		applyTheme(u.app, dark, name)
-		u.win.SetContent(withBackground(u.content()))
-		u.persist()
-		u.refreshEdit()
-		u.refreshViews()
-		u.showSettings()
-	}
-	mode := func(label string, dark bool) fyne.CanvasObject {
-		fill := mist
-		if u.data.Dark == dark {
-			fill = chosen()
-		}
-		return pbtn(label, fill, func() { apply(dark, u.data.Theme) })
-	}
-	name := u.data.Theme
-	if _, ok := hues[name]; !ok {
-		name = "Camplight"
-	}
-	p = u.popup("Settings", container.NewVBox(
-		text("Mode", 15, false, muted),
-		container.NewGridWithColumns(2, mode("Light", false), mode("Dark", true)),
-		text("Color theme", 15, false, muted),
-		u.dropdown(themeNames, name, func(n string) { apply(u.data.Dark, n) }),
-	), "", nil)
-}
 
 // gear is drawn in the text colour so it shows on dark and light panels.
 func gear() image.Image {

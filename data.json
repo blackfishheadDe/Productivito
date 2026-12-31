@@ -7,27 +7,31 @@
       "name": "drink water",
       "done": {
         "2026-12-24": true,
-        "2026-12-25": true
+        "2026-12-25": true,
+        "2026-12-27": true,
+        "2026-12-31": true
       }
     },
     {
       "id": 3,
       "name": "go outside",
       "done": {
-        "2026-12-25": true
+        "2026-12-25": true,
+        "2026-12-31": true
       }
     }
   ],
   "goals": [
     {
       "id": 2,
-      "name": "game dev research",
+      "name": "Cybersecurity",
       "seconds": {
         "2026-12-24": 10,
-        "2026-12-25": 240
+        "2026-12-25": 4987,
+        "2026-12-31": 21
       }
     }
   ],
-  "dark_mode": false,
-  "palette": "Starry"
+  "dark_mode": true,
+  "palette": "Camplight"
 }
